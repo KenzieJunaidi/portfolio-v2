@@ -1,4 +1,5 @@
-import { motion } from "motion/react"
+import { useState } from "react"
+import { motion, useMotionValueEvent, useScroll } from "motion/react"
 import { TfiArrowRight } from "react-icons/tfi";
 import heroLight from "@/assets/background-1.jpg"
 import heroDark from "@/assets/background-2.jpg"
@@ -7,8 +8,15 @@ import { cn } from "@/lib/utils"
 
 export const Hero = () => {
     const ARROW_SHIFT = 32
+    const COVER_AT = 0.2 // fraction of the screen height scrolled before the buttons count as covered
+    const { scrollY } = useScroll()
+    const [ctaCovered, setCtaCovered] = useState(false)
+
+    useMotionValueEvent(scrollY, "change", (y) => {
+    setCtaCovered(y > window.innerHeight * COVER_AT)
+    })
     return (
-        <motion.section id="hero" className="relative flex flex-col h-dvh w-full overflow-hidden items-center">
+        <motion.section id="hero" data-st-03="20" data-st-fill-color="var(--background)" className="relative flex flex-col h-dvh w-full overflow-hidden items-center">
             {/* Background */}
             <img src={heroLight} alt="" fetchPriority="high" className="dark:hidden absolute inset-0 h-full w-full object-cover object-center pointer-events-none"/>
             <img src={heroDark} alt="" fetchPriority="high" className="hidden dark:block absolute inset-0 h-full w-full object-cover object-center pointer-events-none"/>
@@ -32,14 +40,20 @@ export const Hero = () => {
                     </div>
                 </div>
 
-                <div className="flex flex-row gap-4 items-end justify-end self-stretch px-[40px]">
+                <div
+                    inert={ctaCovered}
+                    className={cn(
+                        "flex flex-row gap-4 items-end justify-end self-stretch px-[40px]",
+                        ctaCovered && "pointer-events-none"
+                    )}
+                >
                     {/* CTA - Explore Work */}
                     <motion.button
                         initial="rest"
                         whileHover="hover"
                         whileTap={{ scale: 0.98 }}
                         className={cn(
-                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-xl rounded-full px-6 py-3 z-50",
+                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-xl rounded-full px-6 py-3",
                             "bg-black/10 backdrop-blur-sm",
                             "border border-black/25",
                             "shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2),inset_0_-1px_0_0_rgba(0,0,0,0.35),0_8px_24px_rgba(0,0,0,0.5)]"
@@ -87,7 +101,7 @@ export const Hero = () => {
                         whileHover="hover"
                         whileTap={{ scale: 0.98 }}
                         className={cn(
-                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-xl rounded-full px-6 py-3 z-50",
+                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-xl rounded-full px-6 py-3",
                             "bg-white/10 backdrop-blur-sm",
                             "border border-white/25",
                             "shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),inset_0_-1px_0_0_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.15)]"

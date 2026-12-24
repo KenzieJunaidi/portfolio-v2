@@ -7,7 +7,7 @@ const JITTER = 0.35     // Scatter Randomness
 const TEXT_DELAY = 400  // Text Fade-out
 const SHIFT_LEAD = 100  // Color Shift Duration
 const SHIFT_COLOR =     // Shifted Tone
-  "color-mix(in oklab, var(--foreground) 50%, var(--background))"
+  "color-mix(in oklab, var(--background) 50%, transparent)"
 
 type Props = {
   reveal: boolean
