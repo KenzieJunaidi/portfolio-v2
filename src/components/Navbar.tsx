@@ -67,7 +67,7 @@ export const Navbar = () => {
                         >
                             <a
                             href={item.href}
-                            className="flex flex-row items-center font-serif text-2xl font-light text-medium"
+                            className="flex flex-row items-center font-serif text-2xl font-light text-primary text-medium"
                             >
                             <span className="h-[2px] w-0 bg-primary transition-all duration-300 ease-out group-hover/item:mr-4 group-hover/item:w-[16px]" />
                             {item.label}

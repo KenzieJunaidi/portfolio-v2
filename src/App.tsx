@@ -8,6 +8,7 @@ import { Header } from "@/components/Header"
 import { Hero } from "@/components/Hero"
 import { Experience } from "@/components/Experience"
 import { Projects } from "@/components/Projects"
+import { Contact } from "@/components/Contact"
 
 export default function App() {
   const [loaded, setLoaded] = useState(false)
@@ -30,8 +31,11 @@ export default function App() {
         <div ref={pageRef} className="mx-auto w-full">
           <Header/>
           <Hero/>
-          <Experience/>
-          <Projects/>
+          <div className="flex flex-col mx-auto max-w-[1920px]">
+            <Experience/>
+            <Projects/>
+            <Contact/>
+          </div>
         </div>
       </motion.main>
 
