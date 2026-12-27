@@ -37,7 +37,7 @@ export const Navbar = () => {
                     delay: open ? 0.16 : 0,
                 },
             }}
-            className="flex flex-col gap-6 overflow-hidden px-6 py-3 bg-white/10 backdrop-blur-sm border border-white/25 cursor-pointer shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),inset_0_-1px_0_0_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.15)]"
+            className="flex flex-col gap-6 overflow-clip px-6 py-3 bg-white/10 backdrop-blur-sm border border-white/25 cursor-pointer shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),inset_0_-1px_0_0_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.15)]"
         >
             <div className="grid grid-cols-[28px_1fr_28px] items-center justify-items-center">
                 <Logo className="size-7 text-primary"/>
@@ -56,7 +56,7 @@ export const Navbar = () => {
                 </div>
             </div>
 
-            <div className="flex flex-row w-full h-full">
+            <div inert={!open} className="flex flex-row w-full h-full">
                 {/* Left */}
                 <div className="flex-1">
                     <ul className="group/list flex w-fit flex-col gap-2">

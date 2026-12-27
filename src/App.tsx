@@ -29,12 +29,12 @@ export default function App() {
         className="bg-background"
       >
         <div ref={pageRef} className="mx-auto w-full">
-          <Header/>
-          <Hero/>
+          <Header />
+          <Hero />
           <div className="flex flex-col mx-auto max-w-[1920px]">
-            <Experience/>
-            <Projects/>
-            <Contact/>
+            <Experience />
+            <Projects />
+            <Contact />
           </div>
         </div>
       </motion.main>
