@@ -7,20 +7,20 @@ export const Projects = () => {
     const ref = useRef<HTMLElement>(null)
     useTextReveal(ref)
 
+    const getColumns = () => {
+        if (window.matchMedia("(min-width: 80rem)").matches) return 4 // xl
+        if (window.matchMedia("(min-width: 64rem)").matches) return 3 // lg
+        if (window.matchMedia("(min-width: 48rem)").matches) return 2 // md
+        return 1
+    }
+
     function useColumns() {
-        const [cols, setCols] = useState(1);
+        const [cols, setCols] = useState(getColumns());
 
         useEffect(() => {
-            const update = () => {
-            if (window.matchMedia('(min-width: 1024px)').matches) setCols(4);
-            else if (window.matchMedia('(min-width: 768px)').matches) setCols(3);
-            else if (window.matchMedia('(min-width: 640px)').matches) setCols(2);
-            else setCols(1);
-            };
-
-            update();
-            window.addEventListener('resize', update);
-            return () => window.removeEventListener('resize', update);
+            const update = () => setCols(getColumns())
+            window.addEventListener("resize", update)
+            return () => window.removeEventListener("resize", update)
         }, []);
 
         return cols;
@@ -90,7 +90,7 @@ export const Projects = () => {
                 </div>
             </div>
 
-            <div className="grid border-t border-l border-white/10 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid border-t border-l border-white/25 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {projects.map((item) => (
                     <div key={item.id} className="group relative isolate cursor-pointer flex flex-col p-8 border-b border-r border-white/25">
                         <span
@@ -107,16 +107,18 @@ export const Projects = () => {
                         </div>
                     </div>
                 ))}
-                {Array.from({ length: fillers }, (_, i) => (
+                {fillers > 0 && (
                     <div
-                        key={`filler-${i}`}
-                        className="relative min-w-0 p-8 border-b border-r border-white/25"
+                        style={{ gridColumn: `span ${fillers}` }}
+                        className="flex flex-col justify-between gap-8 p-8 border-b border-r border-white/25 pointer-events-none"
                     >
-                        <div className="relative w-full h-full">
-                            
-                        </div>
+                        <p className="font-serif text-sm text-secondary">A note on what’s next</p>
+                        <p className="max-w-lg font-serif italic text-4xl leading-tight text-primary">
+                            The next chapter is still being written.
+                        </p>
+                        <p className="text-base text-secondary">New projects will appear here.</p>
                     </div>
-                ))}
+                )}
             </div>
         </motion.section>
     );

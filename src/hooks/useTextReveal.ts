@@ -11,7 +11,7 @@ const CONFIG = {
   lines: { duration: 0.04, stagger: 0.03, ease: "power1.out" },
   words: { duration: 0.04, stagger: 0.03, ease: "power1.out" },
   chars: { duration: 0.04, stagger: 0.03, ease: "power1.out" },
-  scrollStart: "top 85%",
+  scrollStart: "top 90%",
   scrubStart: "top 80%",
   scrubEnd: "top 20%",
   once: true,

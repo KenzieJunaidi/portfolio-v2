@@ -102,99 +102,45 @@ export const Experience = () => {
                         <EmptySlot className="opacity-25" />
                     )}
                 </div>
-                <p data-reveal-02="lines" data-scroll data-duration="0.8" data-delay="0.3" className="hidden text-xl xl:block">More chapters ahead, the best ones take work.</p>
+                <p data-reveal-02="lines" data-scroll data-duration="0.8" data-delay="0.3" className="hidden text-xl xl:block font-serif italic">More chapters ahead, the best ones take work.</p>
             </div>
 
             {/* Right */}
-            <div className="[&:has(>article:hover)>article:not(:hover)]:opacity-30 border-t border-white/25 pb-5 md:pb-10 xl:pb-[80px] mt-5 md:mt-10 xl:mt-[80px]">
+            <div className="max-w-[1920px] overflow-x-hidden [&:has(>article:hover)>article:not(:hover)>div>*]:opacity-30 border-t border-white/25 pb-5 md:pb-10 xl:pb-[80px] mt-5 md:mt-10 xl:mt-[80px]">
                 {experiences.map((item) => (
                     <article
                         key={item.id}
                         onMouseEnter={() => setActive(item.id - 1)}
                         onMouseLeave={() => setActive(null)}
-                        className="group flex flex-col justify-center gap-8 py-8 border-b border-white/25 transition-opacity"
+                        className="group flex flex-col justify-center"
                     >
-                        <div className="relative overflow-hidden">
-                            <TfiArrowRight
-                                size={16}
-                                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full text-secondary opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100"
-                            />
-                            <p className="font-serif font-light text-secondary text-base transition-all duration-300 ease-out group-hover:translate-x-8">
-                                {item.period}
-                            </p>
-                        </div>
-                        <div className="flex flex-col gap-4">
-                            <div className="flex flex-col gap-1">
-                                <h5 className="text-primary font-semibold text-4xl">{item.company}</h5>
-                                <p className="text-primary text-base">{item.role}</p>
+                        <motion.div
+                            initial={{ x: 120, opacity: 0 }}
+                            whileInView={{ x: 0, opacity: 1 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                            transition={{ duration: 0.6, ease: "easeOut" }}
+                            className="flex flex-col py-8 gap-8 border-b border-white/25 *:transition-opacity *:duration-300"
+                        >
+                            <div className="relative overflow-hidden">
+                                <TfiArrowRight
+                                    size={16}
+                                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full text-secondary opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+                                />
+                                <p className="font-serif italic font-light text-secondary text-base transition-all duration-300 ease-out group-hover:translate-x-8">
+                                    {item.period}
+                                </p>
                             </div>
-                            <p className="text-secondary text-base xl:line-clamp-3">{item.description}</p>
-                        </div>
+                            <div className="flex flex-col gap-4">
+                                <div className="flex flex-col gap-1">
+                                    <h5 className="text-primary font-semibold text-4xl">{item.company}</h5>
+                                    <p className="text-primary text-base">{item.role}</p>
+                                </div>
+                                <p className="text-secondary text-base xl:line-clamp-3">{item.description}</p>
+                            </div>
+                        </motion.div>
                     </article>
                 ))}
             </div>
         </motion.section>
-        // <section className="grid gap-16 px-14 lg:grid-cols-2">
-        //     <div className="flex flex-col justify-between py-20 lg:sticky lg:top-0 lg:h-screen lg:self-start">
-        //     <header>{/* title and caption */}</header>
-        //     <div className="h-64">
-        //         {active !== null && <img src={roles[active].photo} alt="" className="h-full object-cover" />}
-        //     </div>
-        //     <p>More chapters ahead, the best ones take work.</p>
-        //     </div>
-
-        //     <div className="py-20 [&:has(>article:hover)>article:not(:hover)]:opacity-30">
-        //     {roles.map((role, i) => (
-        //         <article
-        //         key={role.company}
-        //         onMouseEnter={() => setActive(i)}
-        //         onMouseLeave={() => setActive(null)}
-        //         className="flex min-h-[60vh] flex-col justify-center border-t transition-opacity"
-        //         >
-        //         {/* period, company, role, description */}
-        //         </article>
-        //     ))}
-        //     </div>
-        // </section>
-        // <motion.section ref={ref} id="projects" className="relative flex flex-col gap-16 p-5 md:p-10 xl:p-[80px]">
-            // <div className="flex flex-row justify-center xl:justify-between xl:items-end font-sans text-primary">
-            //     <div className="flex flex-col leading-tight text-center xl:text-left">
-            //         <p data-reveal-02="lines" data-scroll data-duration="0.8" className="text-base">The running log</p>
-            //         <h1 data-reveal-02="lines" data-scroll data-duration="0.8" data-delay="0.1" className="font-bold text-[clamp(2.5rem,5.5vw,5rem)]">EXPERIENCE.</h1>
-            //         <h2 data-reveal-02="lines" data-scroll data-duration="0.8" data-delay="0.2" className="text-xl whitespace-nowrap">Professional and organizational. Built since 2024.</h2>
-            //     </div>
-            //     <div className="hidden xl:block">
-            //         <p data-reveal-02="lines" data-scroll data-duration="0.8" data-delay="0.3" className="text-xl">More chapters ahead, the best ones take work.</p>
-            //     </div>
-            // </div>
-
-        //     <div className="">
-        //         {experiences.map((item) => (
-        //             <div key={item.id} className="grid grid-cols-1 border-y border-white/25 xl:h-56 xl:grid-cols-[14rem_1fr]">
-        //                 {/* Number */}
-        //                 <div className="hidden items-center justify-center py-4 xl:flex xl:py-0">
-        //                     <p className="font-serif italic text-[clamp(2.5rem,8vw,6rem)] text-accent/50">{item.id}</p>
-        //                 </div>
-
-        //                 {/* Content */}
-        //                 <div className="grid grid-cols-1 gap-4 p-4 xl:grid-cols-[1fr_2fr_auto]">
-        //                     <p className="font-serif font-light text-primary text-base">{item.period}</p>
-
-        //                     <div className="flex flex-col gap-4">
-        //                         <div className="flex flex-col gap-2">
-        //                             <h5 className="text-primary font-semibold text-4xl">{item.company}</h5>
-        //                             <p className="text-primary text-base">{item.role}</p>
-        //                         </div>
-        //                         <p className="text-secondary text-base xl:line-clamp-3">{item.description}</p>
-        //                     </div>
-
-        //                     <div className="hidden aspect-video w-full xl:block xl:h-48 xl:w-auto">
-        //                         <EmptySlot className="opacity-25"/>
-        //                     </div>
-        //                 </div>
-        //             </div>
-        //         ))}
-        //     </div>
-        // </motion.section>
     );
 }

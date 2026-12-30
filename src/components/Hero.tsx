@@ -43,7 +43,7 @@ export const Hero = () => {
                 <div
                     inert={ctaCovered}
                     className={cn(
-                        "flex flex-row gap-4 items-end justify-end self-stretch px-[40px]",
+                        "flex flex-row gap-4 items-end justify-center 2xl:justify-end self-stretch px-[40px]",
                         ctaCovered && "pointer-events-none"
                     )}
                 >
@@ -53,7 +53,7 @@ export const Hero = () => {
                         whileHover="hover"
                         whileTap={{ scale: 0.98 }}
                         className={cn(
-                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-xl rounded-full px-6 py-3",
+                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-lg px-6 py-3",
                             "bg-black/10 backdrop-blur-sm",
                             "border border-black/25",
                             "shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2),inset_0_-1px_0_0_rgba(0,0,0,0.35),0_8px_24px_rgba(0,0,0,0.5)]"
@@ -101,7 +101,7 @@ export const Hero = () => {
                         whileHover="hover"
                         whileTap={{ scale: 0.98 }}
                         className={cn(
-                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-xl rounded-full px-6 py-3",
+                            "relative flex flex-row gap-2 items-center overflow-hidden cursor-pointer text-primary font-medium text-lg px-6 py-3",
                             "bg-white/10 backdrop-blur-sm",
                             "border border-white/25",
                             "shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),inset_0_-1px_0_0_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.15)]"

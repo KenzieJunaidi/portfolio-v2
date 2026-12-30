@@ -1,6 +1,7 @@
 import { useEffect, type RefObject } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { noiseUrl } from "@/lib/noise"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -68,6 +69,7 @@ function sectionTransition(scope: HTMLElement): () => void {
         pointerEvents: "none",
       })
       section.append(layer)
+      layer.style.setProperty("--noise", `url(${noiseUrl})`)
 
       const cellSize = layer.offsetWidth / columns
       const rows = Math.max(Math.ceil(layer.offsetHeight / cellSize), 1)
@@ -79,7 +81,13 @@ function sectionTransition(scope: HTMLElement): () => void {
 
       const cells = Array.from({ length: columns * rows }, () => {
         const span = document.createElement("span")
-        Object.assign(span.style, { display: "block", background: fill })
+        Object.assign(span.style, { 
+          display: "block", 
+          background: fill,
+          backgroundImage: "var(--noise)",
+          backgroundAttachment: "fixed",
+          imageRendering: "pixelated",
+        })
         layer.append(span)
         return span
       })

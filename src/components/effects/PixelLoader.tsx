@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { motion, useReducedMotion } from "motion/react"
+import { noiseUrl } from "@/lib/noise"
 
 const CELL = 56         // Pixel Size
 const SPREAD = 600      // Duration (ms)
@@ -61,14 +62,15 @@ export const PixelLoader = ({ reveal, children }: Props) => {
     <div role="status" className="fixed inset-0 z-50">
       <div
         ref={gridRef}
-        className="absolute inset-0 grid"
+        className="absolute inset-0 grid [image-rendering:pixelated]"
         style={{
+          "--noise": `url(${noiseUrl})`,
           gridTemplateColumns: `repeat(${size.cols}, 1fr)`,
           gridTemplateRows: `repeat(${size.rows}, 1fr)`,
-        }}
+        } as CSSProperties}
       >
         {Array.from({ length: size.cols * size.rows }, (_, i) => (
-          <div key={i} className="-m-px bg-background" />
+          <div key={i} className="-m-px bg-background bg-(image:--noise) bg-fixed" />
         ))}
       </div>
 
